@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Johnner Salas — Portfolio</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--bg: #050d12;
+				--bg2: #0a1a24;
+				--panel: #0d2030;
+				--accent: #00e5ff;
+				--accent2: #00ff88;
+				--accent3: #ff4d6d;
+				--text: #cfe8f0;
+				--muted: #4a7a8a;
+				--border: #1a3a4a;
+				--mono: "Share Tech Mono", monospace;
+				--sans: "Syne", sans-serif;
+			}
+
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				background: var(--bg);
+				color: var(--text);
+				font-family: var(--sans);
+				overflow-x: hidden;
+				cursor: none;
+			}
+
+			/* CUSTOM CURSOR */
+			.cursor {
+				position: fixed;
+				top: 0;
+				left: 0;
+				pointer-events: none;
+				z-index: 9999;
+				mix-blend-mode: screen;
+			}
+			.cursor-dot {
+				width: 8px;
+				height: 8px;
+				background: var(--accent);
+				border-radius: 50%;
+				transform: translate(-50%, -50%);
+				transition: transform 0.1s;
+			}
+			.cursor-ring {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 36px;
+				height: 36px;
+				border: 1px solid var(--accent);
+				border-radius: 50%;
+				pointer-events: none;
+				z-index: 9998;
+				transform: translate(-50%, -50%);
+				transition:
+					transform 0.18s ease,
+					width 0.2s,
+					height 0.2s,
+					border-color 0.2s;
+				opacity: 0.6;
+			}
+
+			/* SCANLINE OVERLAY */
+			body::before {
+				content: "";
+				position: fixed;
+				inset: 0;
+				background: repeating-linear-gradient(
+					0deg,
+					transparent,
+					transparent 2px,
+					rgba(0, 0, 0, 0.08) 2px,
+					rgba(0, 0, 0, 0.08) 4px
+				);
+				pointer-events: none;
+				z-index: 1000;
+			}
+
+			/* GRID BG */
+			body::after {
+				content: "";
+				position: fixed;
+				inset: 0;
+				background-image:
+					linear-gradient(
+						rgba(0, 229, 255, 0.03) 1px,
+						transparent 1px
+					),
+					linear-gradient(
+						90deg,
+						rgba(0, 229, 255, 0.03) 1px,
+						transparent 1px
+					);
+				background-size: 40px 40px;
+				pointer-events: none;
+				z-index: 0;
+			}
+
+			/* NAV */
+			nav {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				z-index: 500;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				padding: 1.2rem 4rem;
+				background: rgba(5, 13, 18, 0.85);
+				backdrop-filter: blur(12px);
+				border-bottom: 1px solid var(--border);
+			}
+
+			.nav-logo {
+				font-family: var(--mono);
+				font-size: 0.9rem;
+				color: var(--accent);
+				letter-spacing: 2px;
+			}
+			.nav-logo span {
+				color: var(--muted);
+			}
+
+			.nav-links {
+				display: flex;
+				gap: 2.5rem;
+				list-style: none;
+			}
+			.nav-links a {
+				font-family: var(--mono);
+				font-size: 0.75rem;
+				color: var(--muted);
+				text-decoration: none;
+				letter-spacing: 2px;
+				text-transform: uppercase;
+				transition: color 0.2s;
+				position: relative;
+			}
+			.nav-links a::after {
+				content: "";
+				position: absolute;
+				bottom: -4px;
+				left: 0;
+				width: 0;
+				height: 1px;
+				background: var(--accent);
+				transition: width 0.25s;
+			}
+			.nav-links a:hover {
+				color: var(--accent);
+			}
+			.nav-links a:hover::after {
+				width: 100%;
+			}
+
+			/* SECTIONS */
+			section {
+				position: relative;
+				z-index: 1;
+			}
+
+			/* HERO */
+			#hero {
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				padding: 8rem 4rem 4rem;
+				position: relative;
+				overflow: hidden;
+			}
+
+			.hero-content {
+				max-width: 720px;
+			}
+
+			.hero-tag {
+				font-family: var(--mono);
+				font-size: 0.75rem;
+				color: var(--accent);
+				letter-spacing: 3px;
+				margin-bottom: 1.5rem;
+				display: flex;
+				align-items: center;
+				gap: 0.8rem;
+			}
+			.hero-tag::before {
+				content: "";
+				display: inline-block;
+				width: 32px;
+				height: 1px;
+				background: var(--accent);
+			}
+
+			.hero-name {
+				font-size: clamp(3rem, 7vw, 5.5rem);
+				font-weight: 800;
+				line-height: 1;
+				letter-spacing: -2px;
+				margin-bottom: 0.3rem;
+				color: #fff;
+			}
+			.hero-name .accent {
+				color: var(--accent);
+			}
+
+			.hero-role {
+				font-family: var(--mono);
+				font-size: clamp(0.9rem, 2vw, 1.1rem);
+				color: var(--muted);
+				margin-bottom: 2rem;
+				letter-spacing: 1px;
+			}
+
+			.hero-desc {
+				font-size: 1rem;
+				line-height: 1.8;
+				color: #7aa5b5;
+				max-width: 520px;
+				margin-bottom: 2.5rem;
+			}
+
+			.hero-btns {
+				display: flex;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+
+			.btn-primary {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.6rem;
+				padding: 0.8rem 1.8rem;
+				background: var(--accent);
+				color: var(--bg);
+				font-family: var(--mono);
+				font-size: 0.8rem;
+				font-weight: 700;
+				letter-spacing: 2px;
+				text-decoration: none;
+				text-transform: uppercase;
+				border: none;
+				cursor: none;
+				clip-path: polygon(
+					8px 0%,
+					100% 0%,
+					calc(100% - 8px) 100%,
+					0% 100%
+				);
+				transition:
+					background 0.2s,
+					transform 0.2s;
+			}
+			.btn-primary:hover {
+				background: var(--accent2);
+				transform: translateY(-2px);
+			}
+
+			.btn-outline {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.6rem;
+				padding: 0.8rem 1.8rem;
+				background: transparent;
+				color: var(--accent);
+				font-family: var(--mono);
+				font-size: 0.8rem;
+				letter-spacing: 2px;
+				text-decoration: none;
+				text-transform: uppercase;
+				border: 1px solid var(--accent);
+				cursor: none;
+				clip-path: polygon(
+					8px 0%,
+					100% 0%,
+					calc(100% - 8px) 100%,
+					0% 100%
+				);
+				transition:
+					background 0.2s,
+					color 0.2s,
+					transform 0.2s;
+			}
+			.btn-outline:hover {
+				background: var(--accent);
+				color: var(--bg);
+				transform: translateY(-2px);
+			}
+
+			/* HERO VISUAL */
+			.hero-visual {
+				position: absolute;
+				right: 0;
+				top: 0;
+				bottom: 0;
+				width: 45%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				overflow: hidden;
+			}
+
+			.terminal-box {
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 6px;
+				width: 420px;
+				box-shadow:
+					0 0 60px rgba(0, 229, 255, 0.08),
+					0 0 120px rgba(0, 229, 255, 0.03);
+			}
+			.terminal-bar {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				padding: 10px 14px;
+				border-bottom: 1px solid var(--border);
+				background: rgba(0, 0, 0, 0.3);
+			}
+			.t-dot {
+				width: 10px;
+				height: 10px;
+				border-radius: 50%;
+			}
+			.t-dot.r {
+				background: #ff5f56;
+			}
+			.t-dot.y {
+				background: #ffbd2e;
+			}
+			.t-dot.g {
+				background: #27c93f;
+			}
+			.t-title {
+				font-family: var(--mono);
+				font-size: 0.7rem;
+				color: var(--muted);
+				margin-left: auto;
+			}
+
+			.terminal-body {
+				padding: 1.2rem 1.4rem;
+				font-family: var(--mono);
+				font-size: 0.78rem;
+				line-height: 1.9;
+			}
+			.t-prompt {
+				color: var(--accent2);
+			}
+			.t-cmd {
+				color: #fff;
+			}
+			.t-out {
+				color: var(--muted);
+			}
+			.t-out.hi {
+				color: var(--accent);
+			}
+			.t-cursor {
+				display: inline-block;
+				width: 8px;
+				height: 14px;
+				background: var(--accent);
+				vertical-align: middle;
+				animation: blink 1s step-end infinite;
+			}
+			@keyframes blink {
+				50% {
+					opacity: 0;
+				}
+			}
+
+			/* ABOUT / STATS */
+			#about {
+				padding: 6rem 4rem;
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 4rem;
+				align-items: center;
+			}
+
+			.about-text h2 {
+				font-size: 2.5rem;
+				font-weight: 800;
+				letter-spacing: -1px;
+				color: #fff;
+				margin-bottom: 1.5rem;
+			}
+			.about-text h2 span {
+				color: var(--accent);
+			}
+			.about-text p {
+				color: #7aa5b5;
+				line-height: 1.8;
+				margin-bottom: 1rem;
+				font-size: 0.95rem;
+			}
+
+			.stats-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 1rem;
+			}
+			.stat-card {
+				background: var(--panel);
+				border: 1px solid var(--border);
+				padding: 1.5rem;
+				position: relative;
+				overflow: hidden;
+				transition:
+					border-color 0.3s,
+					transform 0.3s;
+			}
+			.stat-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-3px);
+			}
+			.stat-card::before {
+				content: "";
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 3px;
+				height: 100%;
+				background: var(--accent);
+			}
+			.stat-num {
+				font-size: 2.4rem;
+				font-weight: 800;
+				color: var(--accent);
+				font-family: var(--mono);
+			}
+			.stat-label {
+				font-size: 0.8rem;
+				color: var(--muted);
+				margin-top: 0.3rem;
+				letter-spacing: 1px;
+				text-transform: uppercase;
+				font-family: var(--mono);
+			}
+
+			/* SECTION HEADER */
+			.section-header {
+				text-align: center;
+				padding: 4rem 4rem 2rem;
+			}
+			.section-tag {
+				font-family: var(--mono);
+				font-size: 0.72rem;
+				color: var(--accent);
+				letter-spacing: 4px;
+				text-transform: uppercase;
+				margin-bottom: 1rem;
+			}
+			.section-title {
+				font-size: clamp(2rem, 4vw, 3rem);
+				font-weight: 800;
+				color: #fff;
+				letter-spacing: -1px;
+			}
+			.section-line {
+				width: 48px;
+				height: 2px;
+				background: var(--accent);
+				margin: 1rem auto 0;
+			}
+
+			/* SKILLS */
+			#skills {
+				padding: 2rem 4rem 6rem;
+			}
+			.skills-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 1.5rem;
+			}
+
+			.skill-category {
+				background: var(--panel);
+				border: 1px solid var(--border);
+				padding: 1.8rem;
+				transition:
+					border-color 0.3s,
+					transform 0.3s;
+				position: relative;
+				overflow: hidden;
+			}
+			.skill-category:hover {
+				border-color: var(--accent);
+				transform: translateY(-4px);
+			}
+			.skill-category::after {
+				content: "";
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				right: 0;
+				height: 2px;
+				background: linear-gradient(90deg, var(--accent), transparent);
+				transform: scaleX(0);
+				transform-origin: left;
+				transition: transform 0.4s;
+			}
+			.skill-category:hover::after {
+				transform: scaleX(1);
+			}
+
+			.skill-cat-title {
+				font-family: var(--mono);
+				font-size: 0.7rem;
+				color: var(--accent);
+				letter-spacing: 3px;
+				text-transform: uppercase;
+				margin-bottom: 1rem;
+			}
+			.skill-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+			}
+			.tag {
+				font-family: var(--mono);
+				font-size: 0.7rem;
+				padding: 0.3rem 0.7rem;
+				border: 1px solid var(--border);
+				color: var(--text);
+				background: rgba(0, 229, 255, 0.04);
+				letter-spacing: 1px;
+				transition:
+					border-color 0.2s,
+					color 0.2s,
+					background 0.2s;
+			}
+			.tag:hover {
+				border-color: var(--accent);
+				color: var(--accent);
+				background: rgba(0, 229, 255, 0.1);
+			}
+
+			/* PROJECTS */
+			#projects {
+				padding: 2rem 4rem 6rem;
+			}
+			.projects-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 1.5rem;
+			}
+
+			.project-card {
+				background: var(--panel);
+				border: 1px solid var(--border);
+				padding: 2rem;
+				position: relative;
+				overflow: hidden;
+				transition:
+					border-color 0.3s,
+					transform 0.3s;
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+			}
+			.project-card:hover {
+				border-color: var(--accent2);
+				transform: translateY(-5px);
+			}
+			.project-card::before {
+				content: "";
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				height: 2px;
+				background: linear-gradient(
+					90deg,
+					var(--accent2),
+					var(--accent)
+				);
+			}
+
+			.project-num {
+				font-family: var(--mono);
+				font-size: 0.7rem;
+				color: var(--muted);
+				letter-spacing: 2px;
+			}
+			.project-title {
+				font-size: 1.15rem;
+				font-weight: 700;
+				color: #fff;
+			}
+			.project-desc {
+				font-size: 0.88rem;
+				color: #7aa5b5;
+				line-height: 1.7;
+				flex: 1;
+			}
+			.project-tech {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem;
+			}
+			.tech-badge {
+				font-family: var(--mono);
+				font-size: 0.65rem;
+				padding: 0.2rem 0.6rem;
+				background: rgba(0, 255, 136, 0.08);
+				border: 1px solid rgba(0, 255, 136, 0.2);
+				color: var(--accent2);
+				letter-spacing: 1px;
+			}
+
+			/* EXPERIENCE */
+			#experience {
+				padding: 2rem 4rem 6rem;
+				max-width: 900px;
+				margin: 0 auto;
+			}
+
+			.timeline {
+				position: relative;
+				padding-left: 2rem;
+			}
+			.timeline::before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: 0;
+				bottom: 0;
+				width: 1px;
+				background: var(--border);
+			}
+
+			.timeline-item {
+				position: relative;
+				margin-bottom: 3rem;
+				padding-left: 2rem;
+			}
+			.timeline-item::before {
+				content: "";
+				position: absolute;
+				left: -2.5rem;
+				top: 0.4rem;
+				width: 10px;
+				height: 10px;
+				border: 2px solid var(--accent);
+				background: var(--bg);
+				border-radius: 50%;
+			}
+
+			.tl-period {
+				font-family: var(--mono);
+				font-size: 0.7rem;
+				color: var(--accent);
+				letter-spacing: 2px;
+				margin-bottom: 0.5rem;
+			}
+			.tl-company {
+				font-size: 1.1rem;
+				font-weight: 700;
+				color: #fff;
+			}
+			.tl-role {
+				font-size: 0.85rem;
+				color: var(--muted);
+				margin-bottom: 1rem;
+				font-family: var(--mono);
+			}
+			.tl-list {
+				list-style: none;
+				display: flex;
+				flex-direction: column;
+				gap: 0.4rem;
+			}
+			.tl-list li {
+				font-size: 0.88rem;
+				color: #7aa5b5;
+				padding-left: 1.2rem;
+				position: relative;
+			}
+			.tl-list li::before {
+				content: "▸";
+				position: absolute;
+				left: 0;
+				color: var(--accent);
+				font-size: 0.7rem;
+			}
+
+			/* CONTACT */
+			#contact {
+				padding: 6rem 4rem;
+				text-align: center;
+				background: var(--bg2);
+				border-top: 1px solid var(--border);
+				position: relative;
+				overflow: hidden;
+			}
+			#contact::before {
+				content: "";
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				width: 500px;
+				height: 500px;
+				background: radial-gradient(
+					circle,
+					rgba(0, 229, 255, 0.06) 0%,
+					transparent 70%
+				);
+				pointer-events: none;
+			}
+
+			.contact-inner {
+				position: relative;
+				z-index: 1;
+			}
+			.contact-inner h2 {
+				font-size: 2.5rem;
+				font-weight: 800;
+				color: #fff;
+				margin-bottom: 1rem;
+			}
+			.contact-inner p {
+				color: #7aa5b5;
+				margin-bottom: 2.5rem;
+				font-size: 0.95rem;
+			}
+
+			.contact-links {
+				display: flex;
+				justify-content: center;
+				gap: 1.5rem;
+				flex-wrap: wrap;
+			}
+			.contact-link {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+				font-family: var(--mono);
+				font-size: 0.8rem;
+				color: var(--muted);
+				text-decoration: none;
+				border: 1px solid var(--border);
+				padding: 0.8rem 1.4rem;
+				letter-spacing: 2px;
+				transition:
+					color 0.2s,
+					border-color 0.2s,
+					transform 0.2s;
+				clip-path: polygon(
+					6px 0%,
+					100% 0%,
+					calc(100% - 6px) 100%,
+					0% 100%
+				);
+			}
+			.contact-link:hover {
+				color: var(--accent);
+				border-color: var(--accent);
+				transform: translateY(-3px);
+			}
+
+			/* FOOTER */
+			footer {
+				text-align: center;
+				padding: 1.5rem;
+				font-family: var(--mono);
+				font-size: 0.7rem;
+				color: var(--muted);
+				border-top: 1px solid var(--border);
+				letter-spacing: 2px;
+			}
+
+			/* ANIMATIONS */
+			.fade-in {
+				opacity: 0;
+				transform: translateY(24px);
+				transition:
+					opacity 0.6s ease,
+					transform 0.6s ease;
+			}
+			.fade-in.visible {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+			@media (max-width: 900px) {
+				nav {
+					padding: 1rem 1.5rem;
+				}
+				#hero {
+					padding: 8rem 1.5rem 4rem;
+				}
+				.hero-visual {
+					display: none;
+				}
+				#about {
+					grid-template-columns: 1fr;
+					padding: 4rem 1.5rem;
+				}
+				#skills,
+				#projects,
+				#experience,
+				#contact {
+					padding-left: 1.5rem;
+					padding-right: 1.5rem;
+				}
+				.section-header {
+					padding: 3rem 1.5rem 1.5rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="cursor" id="cursor"><div class="cursor-dot"></div></div>
+		<div class="cursor-ring" id="cursorRing"></div>
+
+		<nav>
+			<div class="nav-logo"><span>//</span> johnner.dev</div>
+			<ul class="nav-links">
+				<li><a href="#about">about</a></li>
+				<li><a href="#skills">skills</a></li>
+				<li><a href="#projects">projects</a></li>
+				<li><a href="#experience">exp</a></li>
+				<li><a href="#contact">contact</a></li>
+			</ul>
+		</nav>
+
+		<section id="hero">
+			<div class="hero-content fade-in">
+				<div class="hero-tag">DISPONIBLE PARA OPORTUNIDADES</div>
+				<h1 class="hero-name">
+					Johnner<br /><span class="accent">Salas Ruiz</span>
+				</h1>
+				<p class="hero-role">
+					// Ing. Sistemas · Soporte TI · Ciberseguridad · Dev
+				</p>
+				<p class="hero-desc">
+					Ingeniero de Sistemas en último semestre. Experiencia real
+					en infraestructura TI corporativa, apasionado por la
+					seguridad informática y la automatización de procesos.
+				</p>
+				<div class="hero-btns">
+					<a href="#projects" class="btn-primary">Ver proyectos ↓</a>
+					<a href="#contact" class="btn-outline">Contactar</a>
+				</div>
+			</div>
+
+			<div class="hero-visual">
+				<div class="terminal-box fade-in">
+					<div class="terminal-bar">
+						<div class="t-dot r"></div>
+						<div class="t-dot y"></div>
+						<div class="t-dot g"></div>
+						<span class="t-title">johnner@kali ~</span>
+					</div>
+					<div class="terminal-body">
+						<div>
+							<span class="t-prompt">$</span>
+							<span class="t-cmd">whoami</span>
+						</div>
+						<div class="t-out hi">Johnner Salas Ruiz</div>
+						<br />
+						<div>
+							<span class="t-prompt">$</span>
+							<span class="t-cmd">cat skills.txt</span>
+						</div>
+						<div class="t-out">Infraestructura TI ✓</div>
+						<div class="t-out">Active Directory ✓</div>
+						<div class="t-out">Kali Linux / Shodan ✓</div>
+						<div class="t-out">Python / Angular / Ionic ✓</div>
+						<div class="t-out">Make.com Automation ✓</div>
+						<br />
+						<div>
+							<span class="t-prompt">$</span>
+							<span class="t-cmd">cat status.txt</span>
+						</div>
+						<div class="t-out hi">
+							Último semestre — listo para trabajar
+						</div>
+						<br />
+						<div>
+							<span class="t-prompt">$</span>
+							<span class="t-cursor"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="about">
+			<div class="about-text fade-in">
+				<h2>Sobre <span>mí</span></h2>
+				<p>
+					Soy Ingeniero de Sistemas en último semestre de la
+					Universidad Antonio José Camacho (Cali), con experiencia
+					práctica en soporte TI de nivel corporativo en Banco W.
+				</p>
+				<p>
+					Me apasiona la ciberseguridad ofensiva y defensiva, la
+					automatización de tareas y el desarrollo de aplicaciones
+					móviles. Siempre buscando aprender nuevas herramientas y
+					aplicarlas en entornos reales.
+				</p>
+				<p>
+					Manejo inglés intermedio (B1) y me desempeño bien en
+					entornos de trabajo bajo presión con SLA definidos.
+				</p>
+			</div>
+			<div class="stats-grid fade-in">
+				<div class="stat-card">
+					<div class="stat-num">6+</div>
+					<div class="stat-label">Meses exp. corporativa</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-num">3</div>
+					<div class="stat-label">Proyectos técnicos</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-num">10+</div>
+					<div class="stat-label">Tecnologías dominadas</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-num">B1</div>
+					<div class="stat-label">Nivel inglés</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="section-header fade-in">
+			<div class="section-tag">// expertise</div>
+			<h2 class="section-title">Habilidades Técnicas</h2>
+			<div class="section-line"></div>
+		</div>
+
+		<section id="skills">
+			<div class="skills-grid">
+				<div class="skill-category fade-in">
+					<div class="skill-cat-title">infraestructura TI</div>
+					<div class="skill-tags">
+						<span class="tag">Active Directory</span>
+						<span class="tag">GLPI</span>
+						<span class="tag">Service Manager</span>
+						<span class="tag">Office 365</span>
+						<span class="tag">Soporte N1/N2</span>
+						<span class="tag">Gestión SLA</span>
+						<span class="tag">Config. Dominio</span>
+					</div>
+				</div>
+				<div class="skill-category fade-in">
+					<div class="skill-cat-title">redes y sistemas</div>
+					<div class="skill-tags">
+						<span class="tag">TCP/IP</span>
+						<span class="tag">Windows</span>
+						<span class="tag">Linux</span>
+						<span class="tag">Kali Linux</span>
+						<span class="tag">VirtualBox</span>
+						<span class="tag">VMware</span>
+					</div>
+				</div>
+				<div class="skill-category fade-in">
+					<div class="skill-cat-title">ciberseguridad</div>
+					<div class="skill-tags">
+						<span class="tag">Shodan</span>
+						<span class="tag">Banner Analysis</span>
+						<span class="tag">OSINT</span>
+						<span class="tag">Reconocimiento</span>
+						<span class="tag">ITIL Fundamentos</span>
+					</div>
+				</div>
+				<div class="skill-category fade-in">
+					<div class="skill-cat-title">desarrollo</div>
+					<div class="skill-tags">
+						<span class="tag">Python</span>
+						<span class="tag">Java</span>
+						<span class="tag">Angular</span>
+						<span class="tag">Ionic</span>
+						<span class="tag">HTML/CSS/JS</span>
+						<span class="tag">MySQL</span>
+						<span class="tag">Firestore</span>
+						<span class="tag">Git/GitHub</span>
+					</div>
+				</div>
+				<div class="skill-category fade-in">
+					<div class="skill-cat-title">automatización</div>
+					<div class="skill-tags">
+						<span class="tag">Make.com</span>
+						<span class="tag">Telegram Bot API</span>
+						<span class="tag">Google Gemini</span>
+						<span class="tag">Webhooks</span>
+						<span class="tag">Routers condicionales</span>
+					</div>
+				</div>
+				<div class="skill-category fade-in">
+					<div class="skill-cat-title">idiomas</div>
+					<div class="skill-tags">
+						<span class="tag">Español — Nativo</span>
+						<span class="tag">Inglés — B1</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="section-header fade-in">
+			<div class="section-tag">// portfolio</div>
+			<h2 class="section-title">Proyectos</h2>
+			<div class="section-line"></div>
+		</div>
+
+		<section id="projects">
+			<div class="projects-grid">
+				<div class="project-card fade-in">
+					<div class="project-num">01 — PROYECTO DE GRADO</div>
+					<div class="project-title">App Móvil NiNis</div>
+					<div class="project-desc">
+						Aplicación móvil desarrollada como proyecto de grado
+						universitario. Implementa módulos de registro, gestión
+						de datos y sincronización en tiempo real con Firestore,
+						orientada a un contexto social de impacto local.
+					</div>
+					<div class="project-tech">
+						<span class="tech-badge">Ionic</span>
+						<span class="tech-badge">Angular</span>
+						<span class="tech-badge">Firestore</span>
+						<span class="tech-badge">TypeScript</span>
+					</div>
+				</div>
+				<div class="project-card fade-in">
+					<div class="project-num">02 — AUTOMATIZACIÓN IA</div>
+					<div class="project-title">Bot de Telegram con IA</div>
+					<div class="project-desc">
+						Escenario de automatización con enrutamiento inteligente
+						de mensajes según intención del usuario. Respuestas
+						generadas por Google Gemini Flash. Implementado con
+						Router condicional y múltiples rutas en Make.com.
+					</div>
+					<div class="project-tech">
+						<span class="tech-badge">Make.com</span>
+						<span class="tech-badge">Telegram Bot API</span>
+						<span class="tech-badge">Gemini Flash</span>
+						<span class="tech-badge">Webhooks</span>
+					</div>
+				</div>
+				<div class="project-card fade-in">
+					<div class="project-num">03 — CIBERSEGURIDAD</div>
+					<div class="project-title">Reconocimiento con Shodan</div>
+					<div class="project-desc">
+						Taller de reconocimiento pasivo usando Shodan CLI sobre
+						Kali Linux. Análisis de banners, consultas avanzadas de
+						búsqueda, y script Python para automatización de queries
+						con exportación a CSV y TXT.
+					</div>
+					<div class="project-tech">
+						<span class="tech-badge">Shodan</span>
+						<span class="tech-badge">Python</span>
+						<span class="tech-badge">Kali Linux</span>
+						<span class="tech-badge">OSINT</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<div class="section-header fade-in">
+			<div class="section-tag">// career</div>
+			<h2 class="section-title">Experiencia & Educación</h2>
+			<div class="section-line"></div>
+		</div>
+
+		<section id="experience">
+			<div class="timeline">
+				<div class="timeline-item fade-in">
+					<div class="tl-period">2025 · 6 MESES</div>
+					<div class="tl-company">Banco W — Cali, Colombia</div>
+					<div class="tl-role">
+						Aprendiz Universitario · Área de Tecnología
+					</div>
+					<ul class="tl-list">
+						<li>
+							Soporte técnico N1 y N2 a usuarios a nivel nacional.
+						</li>
+						<li>
+							Gestión y cierre de tickets con GLPI y Service
+							Manager.
+						</li>
+						<li>
+							Administración básica de Active Directory (usuarios,
+							permisos, dominio).
+						</li>
+						<li>Configuración y soporte de Office 365.</li>
+						<li>
+							Soporte en cajeros automáticos e
+							instalación/configuración de equipos.
+						</li>
+						<li>
+							Cumplimiento de SLA y coordinación con
+							infraestructura y redes.
+						</li>
+					</ul>
+				</div>
+				<div class="timeline-item fade-in">
+					<div class="tl-period">2024</div>
+					<div class="tl-company">Talento Tech</div>
+					<div class="tl-role">
+						Bootcamp Desarrollo Web Full Stack
+					</div>
+					<ul class="tl-list">
+						<li>
+							Formación intensiva en desarrollo web moderno full
+							stack.
+						</li>
+					</ul>
+				</div>
+				<div class="timeline-item fade-in">
+					<div class="tl-period">2021 — 2026</div>
+					<div class="tl-company">
+						Universidad Antonio José Camacho
+					</div>
+					<div class="tl-role">
+						Ingeniería de Sistemas · Último semestre
+					</div>
+					<ul class="tl-list">
+						<li>
+							Formación en redes, sistemas, desarrollo de software
+							y seguridad informática.
+						</li>
+						<li>
+							Proyecto de grado: App móvil NiNis (Ionic + Angular
+							+ Firestore).
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="contact">
+			<div class="contact-inner fade-in">
+				<div class="section-tag">// contacto</div>
+				<h2>¿Trabajamos juntos?</h2>
+				<p>
+					Disponible para prácticas, empleos o proyectos freelance en
+					TI y ciberseguridad.
+				</p>
+				<div class="contact-links">
+					<a href="mailto:jhonsaru24@gmail.com" class="contact-link"
+						>✉ EMAIL</a
+					>
+					<a
+						href="https://www.linkedin.com/in/johnner-salas-ruiz-692a50356/"
+						target="_blank"
+						class="contact-link"
+						>⇗ LINKEDIN</a
+					>
+					<a
+						href="https://github.com/johnner"
+						target="_blank"
+						class="contact-link"
+						>⇗ GITHUB</a
+					>
+					<a href="tel:3147770845" class="contact-link">📞 LLAMAR</a>
+				</div>
+			</div>
+		</section>
+
+		<footer>
+			<span>// JOHNNER SALAS RUIZ · CALI, COLOMBIA · 2026</span>
+		</footer>
+
+		<script>
+			// Custom cursor
+			const cursor = document.getElementById("cursor");
+			const ring = document.getElementById("cursorRing");
+			let rx = 0,
+				ry = 0,
+				mx = 0,
+				my = 0;
+
+			document.addEventListener("mousemove", (e) => {
+				mx = e.clientX;
+				my = e.clientY;
+			});
+
+			function animateCursor() {
+				rx += (mx - rx) * 0.15;
+				ry += (my - ry) * 0.15;
+				cursor.style.left = mx + "px";
+				cursor.style.top = my + "px";
+				ring.style.left = rx + "px";
+				ring.style.top = ry + "px";
+				requestAnimationFrame(animateCursor);
+			}
+			animateCursor();
+
+			document
+				.querySelectorAll(
+					"a, button, .project-card, .skill-category, .stat-card",
+				)
+				.forEach((el) => {
+					el.addEventListener("mouseenter", () => {
+						ring.style.width = "56px";
+						ring.style.height = "56px";
+						ring.style.borderColor = "var(--accent2)";
+					});
+					el.addEventListener("mouseleave", () => {
+						ring.style.width = "36px";
+						ring.style.height = "36px";
+						ring.style.borderColor = "var(--accent)";
+					});
+				});
+
+			// Fade in on scroll
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry, i) => {
+						if (entry.isIntersecting) {
+							setTimeout(
+								() => entry.target.classList.add("visible"),
+								i * 80,
+							);
+							observer.unobserve(entry.target);
+						}
+					});
+				},
+				{ threshold: 0.1 },
+			);
+
+			document
+				.querySelectorAll(".fade-in")
+				.forEach((el) => observer.observe(el));
+
+			// Typing effect in terminal
+			const lines = [
+				{
+					el: null,
+					text: "shodan search 'port:22 country:CO'",
+					delay: 2000,
+				},
+			];
+		</script>
+	</body>
+</html>
